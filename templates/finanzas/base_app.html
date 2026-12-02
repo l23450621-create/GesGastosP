@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Finanzas{% endblock %} | Gestión de Gastos Personales</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="{% static 'usuarios/app.css' %}?v=1">
+</head>
+<body class="app-page">
+  <aside class="app-sidebar">
+    <a class="app-brand" href="{% url 'inicio' %}" aria-label="Gestión de Gastos Personales, inicio">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6 9.5A2.5 2.5 0 0 1 8.5 7H25a2 2 0 0 1 2 2v16H8.5A2.5 2.5 0 0 1 6 22.5v-13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11h18a3 3 0 0 1 3 3v2H18a2 2 0 0 0 0 4h9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 18h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </span>
+      <span class="app-brand-copy"><strong>Gestión de Gastos</strong><small>PERSONALES</small></span>
+    </a>
+
+    <div class="sidebar-label">NAVEGACIÓN</div>
+    <nav class="sidebar-nav" aria-label="Navegación principal">
+      <a class="side-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}" href="{% url 'inicio' %}"><span class="side-icon">▦</span>Inicio</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'ingresos' or request.resolver_match.url_name == 'crear_ingreso' or request.resolver_match.url_name == 'editar_ingreso' %}active{% endif %}" href="{% url 'ingresos' %}"><span class="side-icon">↗</span>Ingresos</a>
+      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">↘</span>Gastos</span>
+      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">◇</span>Categorías</span>
+      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">⇄</span>Movimientos</span>
+      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">⌁</span>Resumen financiero</span>
+      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">▤</span>Reportes</span>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="session-state"><span></span>Sesión segura</div>
+      <form method="post" action="{% url 'cerrar_sesion' %}">
+        {% csrf_token %}
+        <button class="signout-link" type="submit"><span aria-hidden="true">⇥</span> Cerrar sesión</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="topbar-heading"><span>Gestión de Gastos Personales</span><h1>{% block page_heading %}{% endblock %}</h1></div>
+      <div class="topbar-user">
+        <span class="user-avatar">{{ request.user.username|slice:":2"|upper }}</span>
+        <span class="user-identity"><strong>{{ request.user.nombre_completo }}</strong><small>@{{ request.user.username }}</small></span>
+      </div>
+    </header>
+
+    <main class="app-content">
+      {% if messages %}
+        <div class="toast-stack">
+          {% for message in messages %}<div class="alert alert-success py-2 mb-3" role="status">{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+      {% block app_content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends 'usuarios/base.html' %}
+{% block title %}Crear cuenta{% endblock %}
+{% block card_class %}register-card{% endblock %}
+{% block heading %}Crear una cuenta{% endblock %}
+{% block subtitle %}Completa tus datos para guardar tus movimientos.{% endblock %}
+{% block content %}
+  <form class="auth-form" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="field-row">
+      {% for field in form %}
+        {% if forloop.counter <= 2 %}
+          <label class="field" for="{{ field.id_for_label }}">
+            <span>{{ field.label }}</span>
+            {{ field }}
+            {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+            {% if field.errors %}<span class="field-error" role="alert">{{ field.errors|striptags }}</span>{% endif %}
+          </label>
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% for field in form %}
+      {% if forloop.counter > 2 %}
+        <label class="field" for="{{ field.id_for_label }}">
+          <span>{{ field.label }}</span>
+          {{ field }}
+          {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+          {% if field.errors %}<span class="field-error" role="alert">{{ field.errors|striptags }}</span>{% endif %}
+        </label>
+      {% endif %}
+    {% endfor %}
+    <button class="primary-button" type="submit">Crear cuenta</button>
+    {% if mensaje %}<p class="form-feedback info" role="status">{{ mensaje }}</p>{% endif %}
+  </form>
+  <footer class="auth-footer">
+    <p>¿Ya tienes una cuenta? <a href="{% url 'iniciar_sesion' %}">Inicia sesión</a></p>
+  </footer>
+{% endblock %}

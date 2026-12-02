@@ -1,0 +1,56 @@
+{% extends 'finanzas/base_app.html' %}
+{% load finanzas %}
+{% block title %}Ingresos{% endblock %}
+{% block page_heading %}Ingresos{% endblock %}
+{% block app_content %}
+  <section class="page-intro">
+    <div><h2>Gestión de ingresos</h2><p class="intro-copy">Registra y administra todas tus fuentes de ingreso.</p></div>
+    <a class="btn btn-primary app-primary-button" href="{% url 'crear_ingreso' %}"><span aria-hidden="true">＋</span> Registrar ingreso</a>
+  </section>
+
+  <section class="income-stats" aria-label="Resumen de ingresos">
+    <article class="summary-card">
+      <div class="summary-label">Ingresos del mes</div><span class="summary-icon positive">↑</span>
+      <strong class="summary-value">{{ total_mes|mxn }}</strong><span class="summary-note positive-text">{{ cantidad_mes }} movimientos registrados</span>
+    </article>
+    <article class="summary-card"><div class="summary-label">Promedio por movimiento</div><strong class="summary-value">{{ promedio_mes|mxn }}</strong><span class="mini-rule"></span></article>
+    <article class="summary-card"><div class="summary-label">Último movimiento</div><strong class="summary-value date-value">{% if ultimo %}{{ ultimo.fecha|date:"d/m/Y" }}{% else %}Sin registros{% endif %}</strong><span class="mini-rule"></span></article>
+  </section>
+
+  <section class="panel income-history">
+    <div class="history-heading">
+      <div><h3>Historial de ingresos</h3><p>{{ pagina.paginator.count }} registro{{ pagina.paginator.count|pluralize:"s" }} encontrado{{ pagina.paginator.count|pluralize:"s" }}</p></div>
+      <form method="get" class="income-search row g-2" role="search">
+        <div class="col"><label class="visually-hidden" for="search-query">Buscar por descripción, fecha o categoría</label><input class="form-control" id="search-query" type="search" name="q" value="{{ consulta }}" placeholder="Buscar..." aria-label="Buscar"></div>
+        <div class="col-auto"><label class="visually-hidden" for="category-filter">Filtrar por categoría</label><select class="form-select" id="category-filter" name="categoria" onchange="this.form.submit()"><option value="">Todas las categorías</option>{% for categoria in categorias %}<option value="{{ categoria.id }}" {% if categoria_seleccionada == categoria.id|stringformat:"s" %}selected{% endif %}>{{ categoria.nombre }}</option>{% endfor %}</select></div>
+        <div class="col-auto"><button class="btn btn-outline-secondary" type="submit">Buscar</button></div>
+      </form>
+    </div>
+
+    {% if pagina.object_list %}
+      <div class="table-responsive">
+        <table class="table app-table income-table align-middle mb-0">
+          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th class="text-end">Monto</th><th class="text-end">Acciones</th></tr></thead>
+          <tbody>
+            {% for ingreso in pagina.object_list %}
+              <tr>
+                <td>{{ ingreso.fecha|date:"d/m/Y" }}</td><td class="movement-description">{{ ingreso.descripcion }}</td><td><span class="category-badge">{{ ingreso.categoria.nombre }}</span></td>
+                <td><span class="type-pill income-pill">● Ingreso</span></td><td class="text-end amount positive-text">+{{ ingreso.cantidad|mxn }}</td>
+                <td><div class="row-actions"><a href="{% url 'editar_ingreso' ingreso.pk %}" class="icon-action" aria-label="Editar {{ ingreso.descripcion }}" title="Editar">✎</a><a href="{% url 'eliminar_ingreso' ingreso.pk %}" class="icon-action delete-action" aria-label="Eliminar {{ ingreso.descripcion }}" title="Eliminar">⌫</a></div></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if pagina.has_other_pages %}
+        <nav class="pagination-wrap" aria-label="Paginación">
+          {% if pagina.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?q={{ consulta|urlencode }}&categoria={{ categoria_seleccionada }}&page={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+          <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+          {% if pagina.has_next %}<a class="btn btn-sm btn-outline-secondary" href="?q={{ consulta|urlencode }}&categoria={{ categoria_seleccionada }}&page={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty-state"><span class="empty-symbol">↗</span><p>{% if consulta or categoria_seleccionada %}No encontramos ingresos con esos filtros.{% else %}Aún no has registrado ingresos.{% endif %}</p><a href="{% url 'crear_ingreso' %}" class="btn btn-outline-primary">Registrar ingreso</a></div>
+    {% endif %}
+  </section>
+{% endblock %}

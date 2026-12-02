@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #102945;
+  background: #f3f7fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --blue: #0876c9;
+  --blue-dark: #056ab7;
+  --muted: #7185a3;
+  --line: #dce5f0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 44%, #e2efff 0, #f3f7fc 52%);
+}
+
+.page-shell { min-height: 100vh; display: grid; place-items: center; padding: 20px 14px; }
+.auth-card { width: min(100%, 420px); padding: 34px; border: 1px solid var(--line); border-radius: 26px; background: #fff; }
+.brand { display: flex; width: fit-content; align-items: center; gap: 13px; margin: 0 auto; color: inherit; text-decoration: none; }
+.brand-icon { display: grid; flex: 0 0 50px; width: 50px; height: 50px; place-items: center; border-radius: 17px; background: var(--blue); color: white; }
+.brand-icon svg { width: 31px; height: 31px; }
+.brand-copy { display: grid; gap: 3px; }
+.brand-copy strong { font-size: 17px; letter-spacing: -.25px; line-height: 1.15; }
+.brand-copy span { color: var(--blue); font-size: 10px; font-weight: 600; letter-spacing: 2px; }
+
+.auth-heading { margin: 30px 0 26px; text-align: center; }
+.auth-heading h1 { margin: 0; font-size: clamp(26px, 2.4vw, 32px); font-weight: 600; letter-spacing: -.7px; line-height: 1.15; }
+.auth-heading p { margin: 11px 0 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.auth-form { display: grid; gap: 17px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: grid; min-width: 0; gap: 7px; }
+.field > span:first-child { color: #283d57; font-size: 14px; font-weight: 600; }
+.field input { width: 100%; height: 48px; padding: 0 13px; border: 1.5px solid var(--line); border-radius: 12px; outline: none; background: #fff; color: #183450; font: inherit; font-size: 14px; transition: border-color .15s, box-shadow .15s; }
+.field input::placeholder { color: #91a4c0; opacity: 1; }
+.field input:focus { border-color: #70b7ec; box-shadow: 0 0 0 4px #0876c91a; }
+.field-error, .form-errors { color: #a33e36; font-size: 16px; }
+.field-help { color: var(--muted); font-size: 12px; line-height: 1.35; }
+.field input:has(+ .field-error) { border-color: #d65555; }
+.primary-button { min-height: 50px; border: 0; border-radius: 12px; background: var(--blue); color: white; font: inherit; font-size: 16px; font-weight: 650; cursor: pointer; transition: background .15s, transform .15s; }
+.primary-button:hover { background: var(--blue-dark); }
+.primary-button:active { transform: translateY(1px); }
+.primary-button:focus-visible, a:focus-visible { outline: 4px solid #87c7f5; outline-offset: 4px; }
+.form-feedback { margin: -7px 0 -5px; color: #a33e36; font-size: 12px; text-align: center; }
+.form-feedback.info { color: #5e7492; }
+.notice-list { margin: 22px 0 -12px; }
+.notice { margin: 0; padding: 11px 13px; border-radius: 10px; background: #eaf6ee; color: #28633c; font-size: 13px; line-height: 1.45; text-align: center; }
+.notice + .notice { margin-top: 8px; }
+.notice.error { background: #fff0ee; color: #a33e36; }
+.auth-footer { margin-top: 24px; text-align: center; }
+.auth-footer p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.auth-footer a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.auth-footer a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  .page-shell { padding: 18px 14px; }
+  .auth-card { width: min(100%, 420px); padding: 30px 22px; border-radius: 24px; }
+  .auth-heading { margin: 26px 0 22px; }
+}
+
+@media (max-height: 850px) and (min-width: 721px) {
+  .auth-card { padding-top: 26px; padding-bottom: 26px; }
+  .auth-heading { margin: 22px 0 18px; }
+  .auth-form { gap: 14px; }
+  .auth-footer { margin-top: 20px; }
+}
+
+@media (max-width: 460px) {
+  .auth-card { padding: 30px 20px; }
+  .field-row { grid-template-columns: 1fr; gap: 20px; }
+}

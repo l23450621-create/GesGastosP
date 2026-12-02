@@ -1,0 +1,84 @@
+{% extends 'finanzas/base_app.html' %}
+{% load finanzas %}
+{% block title %}Inicio{% endblock %}
+{% block page_heading %}Inicio{% endblock %}
+{% block app_content %}
+  <section class="page-intro">
+    <div><p class="eyebrow">Vista general de este mes</p><h2>Tu resumen financiero</h2></div>
+    <a class="btn btn-primary app-primary-button" href="{% url 'crear_ingreso' %}"><span aria-hidden="true">＋</span> Nuevo ingreso</a>
+  </section>
+
+  <section class="summary-grid" aria-label="Resumen financiero">
+    <article class="summary-card">
+      <div class="summary-label">Ingresos totales</div><span class="summary-icon positive">↑</span>
+      <strong class="summary-value">{{ total_ingresos|mxn }}</strong>
+      <span class="summary-note positive-text">{{ ingresos_mes|mxn }} este mes</span>
+    </article>
+    <article class="summary-card">
+      <div class="summary-label">Gastos totales</div><span class="summary-icon negative">↓</span>
+      <strong class="summary-value">{{ total_gastos|mxn }}</strong>
+      <span class="summary-note">{{ gastos_mes|mxn }} este mes · {{ cantidad_gastos_mes }} movimientos</span>
+    </article>
+    <article class="summary-card">
+      <div class="summary-label">Saldo disponible</div><span class="summary-icon balance">$</span>
+      <strong class="summary-value">{{ saldo|mxn }}</strong>
+      <span class="summary-note">Ingresos menos gastos registrados</span>
+    </article>
+  </section>
+
+  <section class="dashboard-grid">
+    <article class="panel flow-panel">
+      <div class="panel-heading"><div><h3>Flujo de efectivo</h3><p>Ingresos y gastos · últimos 6 meses</p></div></div>
+      <div class="chart-area" role="img" aria-label="Comparación mensual de ingresos y gastos">
+        {% for mes in flujo_mensual %}
+          <div class="chart-month">
+            <div class="bar-pair">
+              <span class="chart-bar income-bar" style="height: {{ mes.ingresos_pct }}%" title="Ingresos {{ mes.ingresos|mxn }}"></span>
+              <span class="chart-bar expense-bar" style="height: {{ mes.gastos_pct }}%" title="Gastos {{ mes.gastos|mxn }}"></span>
+            </div>
+            <span class="month-label">{{ mes.etiqueta }}</span>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="chart-legend"><span><i class="legend-income"></i>Ingresos</span><span><i class="legend-expense"></i>Gastos</span></div>
+    </article>
+
+    <article class="panel categories-panel">
+      <div class="panel-heading"><div><h3>Gastos por categoría</h3><p>Distribución del mes actual</p></div></div>
+      {% if categorias_mayor_gasto %}
+        <div class="category-list">
+          {% for categoria in categorias_mayor_gasto %}
+            <div class="category-item">
+              <div class="category-line"><span><i style="background: {{ categoria.color }}"></i>{{ categoria.nombre }}</span><strong>{{ categoria.total_mes|mxn }}</strong></div>
+              <div class="category-track"><span style="width: {{ categoria.porcentaje }}%; background: {{ categoria.color }}"></span></div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state compact-empty"><span class="empty-symbol">◎</span><p>Aún no hay gastos este mes para mostrar.</p></div>
+      {% endif %}
+    </article>
+  </section>
+
+  <section class="panel recent-panel">
+    <div class="panel-heading"><div><h3>Movimientos recientes</h3><p>Últimas operaciones registradas</p></div><a href="{% url 'ingresos' %}" class="panel-link">Ver ingresos</a></div>
+    {% if movimientos_recientes %}
+      <div class="table-responsive">
+        <table class="table app-table align-middle mb-0">
+          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th class="text-end">Monto</th></tr></thead>
+          <tbody>
+            {% for movimiento in movimientos_recientes %}
+              <tr>
+                <td>{{ movimiento.fecha|date:"d/m/Y" }}</td><td class="movement-description">{{ movimiento.descripcion }}</td><td>{{ movimiento.categoria }}</td>
+                <td><span class="type-pill {% if movimiento.es_ingreso %}income-pill{% else %}expense-pill{% endif %}">{{ movimiento.tipo }}</span></td>
+                <td class="text-end amount {% if movimiento.es_ingreso %}positive-text{% else %}negative-text{% endif %}">{% if not movimiento.es_ingreso %}−{% else %}+{% endif %}{{ movimiento.cantidad|mxn }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state"><span class="empty-symbol">↗</span><p>Todavía no tienes movimientos registrados.</p><a href="{% url 'crear_ingreso' %}" class="btn btn-outline-primary">Registra tu primer ingreso</a></div>
+    {% endif %}
+  </section>
+{% endblock %}

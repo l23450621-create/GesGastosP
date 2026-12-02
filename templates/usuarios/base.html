@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7fc">
+  <title>{% block title %}{% endblock %} | Gestión de Gastos Personales</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="{% static 'usuarios/styles.css' %}?v=4">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="auth-card {% block card_class %}{% endblock %}" aria-labelledby="page-title">
+      <a class="brand" href="{% url 'iniciar_sesion' %}" aria-label="Gestión de Gastos Personales, inicio">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M6 9.5A2.5 2.5 0 0 1 8.5 7H25a2 2 0 0 1 2 2v16H8.5A2.5 2.5 0 0 1 6 22.5v-13Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 11h18a3 3 0 0 1 3 3v2H18a2 2 0 0 0 0 4h9" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M22 18h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Gestión de Gastos</strong><span>PERSONALES</span></span>
+      </a>
+
+      {% if messages %}
+        <div class="notice-list">
+          {% for message in messages %}
+            <p class="notice {{ message.tags }}" role="status">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <header class="auth-heading">
+        <h1 id="page-title">{% block heading %}{% endblock %}</h1>
+        <p>{% block subtitle %}{% endblock %}</p>
+      </header>
+
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</body>
+</html>

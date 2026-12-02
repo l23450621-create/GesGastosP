@@ -1,0 +1,11 @@
+{% extends 'usuarios/base.html' %}
+{% block title %}Inicio{% endblock %}
+{% block card_class %}login-card{% endblock %}
+{% block heading %}¡Hola, {{ user.nombre_completo }}!{% endblock %}
+{% block subtitle %}Tu sesión está iniciada correctamente.{% endblock %}
+{% block content %}
+  <form class="auth-form" method="post" action="{% url 'cerrar_sesion' %}">
+    {% csrf_token %}
+    <button class="primary-button" type="submit">Cerrar sesión</button>
+  </form>
+{% endblock %}

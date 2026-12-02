@@ -1,0 +1,11 @@
+{% extends 'finanzas/base_app.html' %}
+{% block title %}Eliminar ingreso{% endblock %}
+{% block page_heading %}Ingresos{% endblock %}
+{% block app_content %}
+  <div class="form-page-heading"><a href="{% url 'ingresos' %}" class="back-link">← Volver a ingresos</a><h2>Eliminar ingreso</h2></div>
+  <section class="panel delete-panel">
+    <p>¿Quieres eliminar el ingreso <strong>{{ ingreso.descripcion }}</strong> por <strong>{{ ingreso.cantidad }}</strong>?</p>
+    <p class="text-secondary">Esta acción quitará únicamente un registro de tu cuenta.</p>
+    <form method="post">{% csrf_token %}<a href="{% url 'ingresos' %}" class="btn btn-light">Cancelar</a> <button class="btn btn-danger" type="submit">Sí, eliminar</button></form>
+  </section>
+{% endblock %}
