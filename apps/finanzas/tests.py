@@ -185,6 +185,19 @@ class CasosDeUsoFinanzasTests(TestCase):
         self.assertEqual(r.context["pagina"].paginator.count, 1)
         self.assertEqual(r.context["pagina"][0]["categoria"], self.gasto_cat)
 
+    def test_cu15_selector_separa_categorias_por_tipo(self):
+        r = self.client.get(reverse("movimientos"))
+        html = r.content.decode()
+        self.assertIn('label="Categorías de ingreso"', html)
+        self.assertIn('label="Categorías de gasto"', html)
+        self.assertIn('data-category-type="ingreso"', html)
+        self.assertIn('data-category-type="gasto"', html)
+
+    def test_cu15_tipo_y_categoria_incompatibles_no_mezclan_resultados(self):
+        self.crear_ingreso(); self.crear_gasto()
+        r = self.client.get(reverse("movimientos"), {"tipo": "ingreso", "categoria": self.gasto_cat.pk})
+        self.assertEqual(r.context["pagina"].paginator.count, 0)
+
     def test_cu15_cp06_muestra_datos_del_movimiento(self):
         self.crear_gasto()
         r = self.client.get(reverse("movimientos"))

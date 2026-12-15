@@ -449,6 +449,8 @@ def lista_movimientos(request):
     categoria_id = request.GET.get("categoria", "").strip()
     desde = _fecha_busqueda(request.GET.get("desde", "").strip())
     hasta = _fecha_busqueda(request.GET.get("hasta", "").strip())
+    if tipo not in {"ingreso", "gasto"}:
+        tipo = ""
     ingresos = Ingreso.objects.filter(usuario=usuario).select_related("categoria")
     gastos = Gasto.objects.filter(usuario=usuario).select_related("categoria")
     if consulta:
@@ -482,7 +484,9 @@ def lista_movimientos(request):
     pagina = Paginator(movimientos, 12).get_page(request.GET.get("page"))
     return render(request, "finanzas/movimientos_lista.html", {
         "pagina": pagina, "consulta": consulta, "tipo_seleccionado": tipo,
-        "categoria_seleccionada": categoria_id, "categorias": Categoria.objects.filter(usuario=usuario),
+        "categoria_seleccionada": categoria_id,
+        "categorias_ingreso": Categoria.objects.filter(usuario=usuario, tipo=Categoria.Tipo.INGRESO).order_by("nombre"),
+        "categorias_gasto": Categoria.objects.filter(usuario=usuario, tipo=Categoria.Tipo.GASTO).order_by("nombre"),
         "desde": request.GET.get("desde", ""), "hasta": request.GET.get("hasta", ""),
     })
 

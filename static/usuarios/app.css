@@ -172,6 +172,9 @@ a.side-link:hover { background: #132e4b; color: white; }
 .movement-filter-form { display: grid; grid-template-columns: 1.5fr 1fr 1.1fr 1fr 1fr auto auto; align-items: center; gap: 10px; }
 .movement-filter-form .form-control, .movement-filter-form .form-select { min-width: 0; min-height: 42px; border-color: var(--line); border-radius: 10px; color: #526984; font-size: 12px; }
 .movement-filter-form .btn { min-height: 40px; font-size: 12px; white-space: nowrap; }
+.movement-date-field { display: grid; min-width: 0; gap: 4px; }
+.movement-date-field label { color: #647a96; font-size: 10px; font-weight: 650; }
+.movement-date-field .form-control { min-height: 34px; }
 .movement-results { padding-top: 24px; }
 .movement-table td { height: 58px; }
 .summary-charts { grid-template-columns: minmax(0,1.2fr) minmax(300px,.9fr); }

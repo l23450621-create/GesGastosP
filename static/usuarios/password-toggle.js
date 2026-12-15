@@ -57,3 +57,26 @@ document.addEventListener("keydown", (event) => {
     dropdown.querySelector("summary")?.focus();
   });
 });
+
+document.querySelectorAll("[data-movement-type]").forEach((typeSelect) => {
+  const form = typeSelect.form;
+  const categorySelect = form?.querySelector("[data-movement-category]");
+  if (!categorySelect) return;
+
+  const updateCategoryOptions = (clearIncompatible = false) => {
+    const type = typeSelect.value;
+    const selected = categorySelect.selectedOptions[0];
+    if (clearIncompatible && selected?.dataset.categoryType && type && selected.dataset.categoryType !== type) {
+      categorySelect.value = "";
+    }
+    categorySelect.querySelectorAll("optgroup[data-category-group]").forEach((group) => {
+      group.hidden = Boolean(type && group.dataset.categoryGroup !== type);
+    });
+    categorySelect.querySelectorAll("option[data-category-type]").forEach((option) => {
+      option.hidden = Boolean(type && option.dataset.categoryType !== type);
+    });
+  };
+
+  typeSelect.addEventListener("change", () => updateCategoryOptions(true));
+  updateCategoryOptions();
+});
