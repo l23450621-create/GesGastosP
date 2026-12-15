@@ -550,6 +550,13 @@ def reportes(request):
     inicio, fin = _rango_periodo(hoy, periodo)
     ingresos = Ingreso.objects.filter(usuario=usuario, fecha__gte=inicio, fecha__lt=fin).select_related("categoria")
     gastos = Gasto.objects.filter(usuario=usuario, fecha__gte=inicio, fecha__lt=fin).select_related("categoria")
+    categoria_id = request.GET.get("categoria", "").strip()
+    if categoria_id:
+        categoria = Categoria.objects.filter(pk=categoria_id, usuario=usuario).first()
+        if categoria:
+            ingresos, gastos = ingresos.filter(categoria=categoria), gastos.filter(categoria=categoria)
+        else:
+            ingresos, gastos = ingresos.none(), gastos.none()
     total_ingresos = ingresos.aggregate(total=Sum("cantidad"))["total"] or ZERO
     total_gastos = gastos.aggregate(total=Sum("cantidad"))["total"] or ZERO
     movimientos = [{"fecha": x.fecha, "descripcion": x.descripcion, "categoria": x.categoria.nombre,
@@ -558,7 +565,7 @@ def reportes(request):
                      "tipo": "Gasto", "cantidad": x.cantidad, "es_ingreso": False} for x in gastos]
     movimientos.sort(key=lambda x: x["fecha"], reverse=True)
     if request.GET.get("export") == "csv":
-        response = HttpResponse(content_type="text/csv; charset=utf-8-sig")
+        response = HttpResponse(content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = f'attachment; filename="reporte-{periodo}.csv"'
         response.write("\ufeff")
         writer = csv.writer(response)
@@ -587,4 +594,6 @@ def reportes(request):
         "mayor_gasto": max((m["cantidad"] for m in movimientos if not m["es_ingreso"]), default=ZERO),
         "cantidad_movimientos": len(movimientos),
         "promedio_diario": (total_gastos / max((hoy - inicio).days + 1, 1)),
+        "categorias": Categoria.objects.filter(usuario=usuario).order_by("tipo", "nombre"),
+        "categoria_seleccionada": categoria_id,
     })

@@ -192,7 +192,12 @@ a.side-link:hover { background: #132e4b; color: white; }
 .period-tabs { display: flex; width: max-content; margin: -8px 0 16px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: white; }
 .period-tabs a { padding: 7px 14px; border-radius: 7px; color: #7387a3; font-size: 12px; text-decoration: none; }
 .period-tabs a.active { background: var(--blue); color: white; }
+.report-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 0 0 17px; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.report-filters label { color: #647a96; font-size: 11px; font-weight: 600; }
+.report-filters .form-select { width: auto; min-width: 170px; min-height: 38px; border-color: var(--line); border-radius: 8px; font-size: 12px; }
+.report-filters .btn { font-size: 12px; }
 .report-chart { margin-bottom: 16px; }
+.report-table-panel { margin-top: 16px; }
 .report-status { padding: 6px 10px; border-radius: 7px; background: #eaf9f1; color: var(--green); font-size: 10px; font-weight: 650; }
 .report-bars { display: flex; height: 230px; align-items: end; gap: 10px; overflow-x: auto; padding: 12px 5px 0; border-bottom: 1px solid #edf1f6; }
 .report-bar-group { position: relative; display: flex; min-width: 35px; height: 100%; flex: 1 0 35px; align-items: end; justify-content: center; gap: 5px; padding-bottom: 22px; }
