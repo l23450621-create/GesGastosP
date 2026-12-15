@@ -1,0 +1,7 @@
+{% extends 'finanzas/base_app.html' %}
+{% block title %}{% if modo == 'editar' %}Editar gasto{% else %}Registrar gasto{% endif %}{% endblock %}
+{% block page_heading %}{% if modo == 'editar' %}Editar gasto{% else %}Registrar gasto{% endif %}{% endblock %}
+{% block app_content %}
+  <section class="form-page-heading"><a class="back-link" href="{% url 'gastos' %}">← Volver a gastos</a><h2>{% if modo == 'editar' %}Editar gasto{% else %}Registrar gasto{% endif %}</h2><p>Completa los datos del movimiento.</p></section>
+  <section class="panel movement-form-panel">{% if sin_categorias %}<div class="alert alert-info">Primero necesitas crear una categoría de gasto. <a href="{% url 'crear_categoria' %}">Crear categoría</a></div>{% endif %}<form method="post" novalidate>{% csrf_token %}{% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}{% for error in form.non_field_errors %}<div class="alert alert-danger">{{ error }}</div>{% endfor %}<div class="form-actions"><a class="btn btn-light" href="{% url 'gastos' %}">Cancelar</a><button class="btn btn-primary" type="submit" {% if sin_categorias %}disabled{% endif %}>Guardar gasto</button></div></form></section>
+{% endblock %}

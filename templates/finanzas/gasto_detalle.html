@@ -1,0 +1,8 @@
+{% extends 'finanzas/base_app.html' %}
+{% load finanzas %}
+{% block title %}Consultar gasto{% endblock %}
+{% block page_heading %}Consultar gasto{% endblock %}
+{% block app_content %}
+  <section class="page-intro"><div><h2>Detalle del gasto</h2><p class="intro-copy">Consulta la información completa de este movimiento.</p></div><a class="btn btn-outline-secondary" href="{% url 'gastos' %}">← Volver a gastos</a></section>
+  <section class="panel p-4"><dl class="row mb-0"><dt class="col-sm-3 py-3">Descripción</dt><dd class="col-sm-9 py-3 mb-0">{{ gasto.descripcion }}</dd><dt class="col-sm-3 py-3 border-top">Categoría</dt><dd class="col-sm-9 py-3 mb-0 border-top"><span class="category-badge">{{ gasto.categoria.nombre }}</span></dd><dt class="col-sm-3 py-3 border-top">Fecha</dt><dd class="col-sm-9 py-3 mb-0 border-top">{{ gasto.fecha|date:"d/m/Y" }}</dd><dt class="col-sm-3 py-3 border-top">Monto</dt><dd class="col-sm-9 py-3 mb-0 border-top"><strong class="negative-text">−{{ gasto.cantidad|mxn }}</strong></dd></dl><div class="row-actions mt-3"><a href="{% url 'editar_gasto' gasto.pk %}" class="btn btn-outline-primary">Editar gasto</a></div></section>
+{% endblock %}

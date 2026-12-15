@@ -30,13 +30,14 @@
     {% if pagina.object_list %}
       <div class="table-responsive">
         <table class="table app-table income-table align-middle mb-0">
-          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th class="text-end">Monto</th><th class="text-end">Acciones</th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Categoría</th><th>Tipo</th><th class="text-end">Monto</th><th class="text-end">Acciones</th></tr></thead>
           <tbody>
             {% for ingreso in pagina.object_list %}
               <tr>
-                <td>{{ ingreso.fecha|date:"d/m/Y" }}</td><td class="movement-description">{{ ingreso.descripcion }}</td><td><span class="category-badge">{{ ingreso.categoria.nombre }}</span></td>
+                <td>{{ ingreso.fecha|date:"d/m/Y" }}</td>
+                <td><span class="category-badge">{{ ingreso.categoria.nombre }}</span></td>
                 <td><span class="type-pill income-pill">● Ingreso</span></td><td class="text-end amount positive-text">+{{ ingreso.cantidad|mxn }}</td>
-                <td><div class="row-actions"><a href="{% url 'editar_ingreso' ingreso.pk %}" class="icon-action" aria-label="Editar {{ ingreso.descripcion }}" title="Editar">✎</a><a href="{% url 'eliminar_ingreso' ingreso.pk %}" class="icon-action delete-action" aria-label="Eliminar {{ ingreso.descripcion }}" title="Eliminar">⌫</a></div></td>
+                <td>{% include 'finanzas/_menu_acciones.html' with pk=ingreso.pk nombre=ingreso.descripcion url_consultar='consultar_ingreso' url_modificar='editar_ingreso' url_eliminar='eliminar_ingreso' %}</td>
               </tr>
             {% endfor %}
           </tbody>

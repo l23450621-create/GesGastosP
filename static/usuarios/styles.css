@@ -40,6 +40,15 @@ body {
 .field input { width: 100%; height: 48px; padding: 0 13px; border: 1.5px solid var(--line); border-radius: 12px; outline: none; background: #fff; color: #183450; font: inherit; font-size: 14px; transition: border-color .15s, box-shadow .15s; }
 .field input::placeholder { color: #91a4c0; opacity: 1; }
 .field input:focus { border-color: #70b7ec; box-shadow: 0 0 0 4px #0876c91a; }
+.password-control { position: relative; display: block; width: 100%; }
+.password-control > input { display: block; width: 100%; padding-right: 48px; }
+.password-control > .password-toggle { position: absolute; z-index: 2; top: 50%; right: 7px; display: grid; width: 32px; height: 32px; transform: translateY(-50%); place-items: center; border: 0; border-radius: 7px; background: transparent; color: #7185a3; cursor: pointer; }
+.password-toggle:hover { background: #f1f6fb; color: var(--blue); }
+.password-toggle:focus-visible { outline: 3px solid #87c7f5; outline-offset: 1px; }
+.password-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.password-toggle .eye-closed { display: none; }
+.password-toggle[aria-pressed="true"] .eye-open { display: none; }
+.password-toggle[aria-pressed="true"] .eye-closed { display: block; }
 .field-error, .form-errors { color: #a33e36; font-size: 16px; }
 .field-help { color: var(--muted); font-size: 12px; line-height: 1.35; }
 .field input:has(+ .field-error) { border-color: #d65555; }

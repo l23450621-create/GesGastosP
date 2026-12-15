@@ -1,0 +1,37 @@
+{% extends 'finanzas/base_app.html' %}
+{% load finanzas %}
+{% block title %}Categorías{% endblock %}
+{% block page_heading %}Categorías{% endblock %}
+{% block app_content %}
+  <section class="categories-intro">
+    <div><h2>Categorías</h2><p>Organiza tus movimientos para comprender mejor tus hábitos.</p></div>
+    <a class="btn btn-primary app-primary-button" href="{% url 'crear_categoria' %}"><span aria-hidden="true">＋</span> Nueva categoría</a>
+  </section>
+
+  <form method="get" class="category-search" role="search">
+    <label class="visually-hidden" for="category-search-query">Buscar categoría por nombre</label>
+    <input class="form-control" id="category-search-query" type="search" name="q" value="{{ busqueda }}" placeholder="Buscar categoría...">
+    <label class="visually-hidden" for="category-search-type">Filtrar por tipo</label>
+    <select class="form-select" id="category-search-type" name="tipo"><option value="">Todos los tipos</option><option value="GASTO" {% if tipo_seleccionado == 'GASTO' %}selected{% endif %}>Gastos</option><option value="INGRESO" {% if tipo_seleccionado == 'INGRESO' %}selected{% endif %}>Ingresos</option></select>
+    <button class="btn btn-primary" type="submit">Buscar</button>
+    {% if busqueda or tipo_seleccionado %}<a class="btn btn-link" href="{% url 'categorias' %}">Limpiar</a>{% endif %}
+  </form>
+
+  {% if sin_resultados %}
+    <section class="panel empty-state category-empty"><span class="empty-symbol">◇</span><p>{% if busqueda or tipo_seleccionado %}No encontramos categorías con esos filtros.{% else %}Aún no tienes categorías.{% endif %}</p>{% if not busqueda and not tipo_seleccionado %}<a href="{% url 'crear_categoria' %}" class="btn btn-outline-primary">Crear categoría</a>{% endif %}</section>
+  {% else %}
+  <section class="category-type-grid" aria-label="Categorías organizadas por tipo">
+    <article class="panel category-type-panel">
+      <header class="category-type-heading"><span class="category-type-icon expense-type-icon" aria-hidden="true">↘</span><div><h3>Categorías de gasto</h3><p>{{ categorias_gasto|length }} categoría{{ categorias_gasto|length|pluralize:"s" }}</p></div></header>
+      {% if categorias_gasto %}<div class="category-card-grid category-card-grid-small">{% for categoria in categorias_gasto %}{% include 'finanzas/_categoria_card.html' %}{% endfor %}</div>
+      {% else %}<div class="empty-state compact-empty"><span class="empty-symbol">↘</span><p>Aún no tienes categorías de gasto.</p><a href="{% url 'crear_categoria' %}" class="btn btn-outline-primary">Crear categoría de gasto</a></div>{% endif %}
+    </article>
+
+    <article class="panel category-type-panel">
+      <header class="category-type-heading"><span class="category-type-icon income-type-icon" aria-hidden="true">↗</span><div><h3>Categorías de ingreso</h3><p>{{ categorias_ingreso|length }} categoría{{ categorias_ingreso|length|pluralize:"s" }}</p></div></header>
+      {% if categorias_ingreso %}<div class="category-card-grid category-card-grid-small">{% for categoria in categorias_ingreso %}{% include 'finanzas/_categoria_card.html' %}{% endfor %}</div>
+      {% else %}<div class="empty-state compact-empty"><span class="empty-symbol">↗</span><p>Aún no tienes categorías de ingreso.</p><a href="{% url 'crear_categoria' %}" class="btn btn-outline-primary">Crear categoría de ingreso</a></div>{% endif %}
+    </article>
+  </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'finanzas/base_app.html' %}
+{% load finanzas %}
+{% block title %}Consultar categoría{% endblock %}
+{% block page_heading %}Consultar categoría{% endblock %}
+{% block app_content %}
+  <section class="page-intro"><div><h2>{{ categoria.nombre }}</h2><p class="intro-copy">Detalle de categoría de {{ categoria.get_tipo_display|lower }}.</p></div><a class="btn btn-outline-secondary" href="{% url 'categorias' %}">← Volver a categorías</a></section>
+  <section class="income-stats" aria-label="Resumen de categoría"><article class="summary-card"><div class="summary-label">Tipo</div><strong class="summary-value">{{ categoria.get_tipo_display }}</strong></article><article class="summary-card"><div class="summary-label">Movimientos</div><strong class="summary-value">{{ cantidad }}</strong></article><article class="summary-card"><div class="summary-label">Monto acumulado</div><strong class="summary-value">{{ total|mxn }}</strong></article></section>
+  <section class="panel income-history"><div class="panel-heading"><div><h3>Movimientos de esta categoría</h3><p>Se muestran hasta los últimos diez registros.</p></div><div class="category-detail-actions"><a class="btn btn-outline-primary btn-sm" href="{% url editar_url categoria.pk %}">Modificar</a><a class="btn btn-outline-danger btn-sm" href="{% url eliminar_url categoria.pk %}">Eliminar</a></div></div>
+    {% if ultimos_movimientos %}<div class="table-responsive"><table class="table app-table align-middle mb-0"><thead><tr><th>Fecha</th><th>Descripción</th><th class="text-end">Monto</th></tr></thead><tbody>{% for movimiento in ultimos_movimientos %}<tr><td>{{ movimiento.fecha|date:"d/m/Y" }}</td><td class="movement-description">{{ movimiento.descripcion }}</td><td class="text-end amount {% if categoria.tipo == 'INGRESO' %}positive-text{% else %}negative-text{% endif %}">{% if categoria.tipo == 'INGRESO' %}+{% else %}−{% endif %}{{ movimiento.cantidad|mxn }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><p>Todavía no hay movimientos registrados en esta categoría.</p></div>{% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Servicio temporalmente no disponible</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #17314c; background: #f3f6fb; }
+    * { box-sizing: border-box; }
+    body { display: grid; min-height: 100vh; margin: 0; padding: 22px; place-items: center; }
+    main { width: min(100%, 520px); padding: 42px; border: 1px solid #dce5f0; border-radius: 20px; background: #fff; box-shadow: 0 12px 40px #17314c12; text-align: center; }
+    .status { display: grid; width: 58px; height: 58px; margin: 0 auto 20px; place-items: center; border-radius: 18px; background: #fff1e6; color: #bd6419; font-size: 27px; }
+    h1 { margin: 0; font-size: clamp(23px, 5vw, 29px); }
+    p { margin: 13px 0 24px; color: #7185a3; font-size: 15px; line-height: 1.6; }
+    button { min-height: 43px; padding: 0 18px; border: 0; border-radius: 10px; background: #147cc2; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #0f6eaf; }
+    button:focus-visible { outline: 3px solid #83bee7; outline-offset: 3px; }
+    @media (max-width: 480px) { main { padding: 32px 22px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="status" aria-hidden="true">!</div>
+    <h1>Servicio temporalmente fuera de servicio</h1>
+    <p>Estamos teniendo un problema temporal. Intenta de nuevo en unos momentos.</p>
+    <form method="get"><button type="submit">Intentar de nuevo</button></form>
+  </main>
+</body>
+</html>

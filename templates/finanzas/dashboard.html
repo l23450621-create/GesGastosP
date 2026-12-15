@@ -5,24 +5,28 @@
 {% block app_content %}
   <section class="page-intro">
     <div><p class="eyebrow">Vista general de este mes</p><h2>Tu resumen financiero</h2></div>
-    <a class="btn btn-primary app-primary-button" href="{% url 'crear_ingreso' %}"><span aria-hidden="true">＋</span> Nuevo ingreso</a>
+    <div class="dashboard-quick-actions"><a class="btn btn-outline-primary" href="{% url 'crear_gasto' %}"><span aria-hidden="true">↓</span> Nuevo gasto</a><a class="btn btn-primary app-primary-button" href="{% url 'crear_ingreso' %}"><span aria-hidden="true">＋</span> Nuevo ingreso</a></div>
   </section>
 
   <section class="summary-grid" aria-label="Resumen financiero">
     <article class="summary-card">
       <div class="summary-label">Ingresos totales</div><span class="summary-icon positive">↑</span>
-      <strong class="summary-value">{{ total_ingresos|mxn }}</strong>
-      <span class="summary-note positive-text">{{ ingresos_mes|mxn }} este mes</span>
+      <strong class="summary-value">{{ ingresos_mes|mxn }}</strong>
+      <span class="summary-note positive-text">Ingresos de este mes</span>
+    </article>
+    <article class="summary-card">
+      <div class="summary-label">Tasa de ahorro</div><strong class="summary-value">{{ tasa_ahorro }}%</strong>
+      <span class="summary-note">Del total de tus ingresos</span><span class="savings-track"><i style="width: {{ tasa_ahorro }}%"></i></span>
     </article>
     <article class="summary-card">
       <div class="summary-label">Gastos totales</div><span class="summary-icon negative">↓</span>
-      <strong class="summary-value">{{ total_gastos|mxn }}</strong>
-      <span class="summary-note">{{ gastos_mes|mxn }} este mes · {{ cantidad_gastos_mes }} movimientos</span>
+      <strong class="summary-value">{{ gastos_mes|mxn }}</strong>
+      <span class="summary-note">{{ cantidad_gastos_mes }} movimientos este mes</span>
     </article>
     <article class="summary-card">
       <div class="summary-label">Saldo disponible</div><span class="summary-icon balance">$</span>
-      <strong class="summary-value">{{ saldo|mxn }}</strong>
-      <span class="summary-note">Ingresos menos gastos registrados</span>
+      <strong class="summary-value">{{ saldo_mes|mxn }}</strong>
+      <span class="summary-note">Balance de este mes</span>
     </article>
   </section>
 
@@ -61,17 +65,17 @@
   </section>
 
   <section class="panel recent-panel">
-    <div class="panel-heading"><div><h3>Movimientos recientes</h3><p>Últimas operaciones registradas</p></div><a href="{% url 'ingresos' %}" class="panel-link">Ver ingresos</a></div>
+      <div class="panel-heading"><div><h3>Movimientos recientes</h3><p>Últimas operaciones registradas</p></div><a href="{% url 'movimientos' %}" class="panel-link">Ver todos</a></div>
     {% if movimientos_recientes %}
       <div class="table-responsive">
         <table class="table app-table align-middle mb-0">
-          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th class="text-end">Monto</th></tr></thead>
+          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Tipo</th><th class="text-end">Monto</th><th class="text-end">Acciones</th></tr></thead>
           <tbody>
             {% for movimiento in movimientos_recientes %}
               <tr>
                 <td>{{ movimiento.fecha|date:"d/m/Y" }}</td><td class="movement-description">{{ movimiento.descripcion }}</td><td>{{ movimiento.categoria }}</td>
                 <td><span class="type-pill {% if movimiento.es_ingreso %}income-pill{% else %}expense-pill{% endif %}">{{ movimiento.tipo }}</span></td>
-                <td class="text-end amount {% if movimiento.es_ingreso %}positive-text{% else %}negative-text{% endif %}">{% if not movimiento.es_ingreso %}−{% else %}+{% endif %}{{ movimiento.cantidad|mxn }}</td>
+                <td class="text-end amount {% if movimiento.es_ingreso %}positive-text{% else %}negative-text{% endif %}">{% if not movimiento.es_ingreso %}−{% else %}+{% endif %}{{ movimiento.cantidad|mxn }}</td><td>{% include 'finanzas/_menu_acciones.html' with pk=movimiento.pk nombre=movimiento.descripcion url_consultar=movimiento.consultar_url url_modificar=movimiento.editar_url url_eliminar=movimiento.eliminar_url %}</td>
               </tr>
             {% endfor %}
           </tbody>

@@ -29,7 +29,7 @@ Activa el entorno virtual antes de usar `python`; contiene `mysqlclient`, requer
 
 Abre `http://127.0.0.1:8000/` para iniciar sesión. El registro está en `http://127.0.0.1:8000/registro/`. Al registrarse, Django valida nombre, usuario, correo y contraseña; crea las categorías iniciales y almacena la contraseña con hash. El acceso acepta nombre de usuario o correo.
 
-El dashboard está en `/dashboard/`. La gestión de ingresos está en `/ingresos/`, con opciones para registrar, buscar, editar y eliminar movimientos del usuario autenticado.
+El inicio está en `/dashboard/`. Ingresos, gastos y categorías permiten registrar y administrar los movimientos de la cuenta autenticada. `/movimientos/` reúne ingresos y gastos con filtros por texto, tipo, categoría y fechas; `/resumen-financiero/` muestra indicadores y distribución por categoría; `/reportes/` ofrece periodos semanal, mensual y anual con descarga CSV.
 
 ## Base de datos
 

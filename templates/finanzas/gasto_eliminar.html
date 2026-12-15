@@ -1,0 +1,4 @@
+{% extends 'finanzas/base_app.html' %}
+{% block title %}Eliminar gasto{% endblock %}
+{% block page_heading %}Eliminar gasto{% endblock %}
+{% block app_content %}<section class="form-page-heading"><a class="back-link" href="{% url 'gastos' %}">← Volver a gastos</a><h2>Eliminar gasto</h2></section><section class="panel delete-panel"><p>¿Seguro que quieres eliminar el gasto <strong>“{{ gasto.descripcion }}”</strong>?</p><p class="text-secondary">Esta acción quitará únicamente este registro de tu cuenta.</p><form method="post">{% csrf_token %}<a href="{% url 'gastos' %}" class="btn btn-light">Cancelar</a> <button class="btn btn-danger" type="submit">Sí, eliminar</button></form></section>{% endblock %}

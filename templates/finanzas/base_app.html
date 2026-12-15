@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Finanzas{% endblock %} | Gestión de Gastos Personales</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link rel="stylesheet" href="{% static 'usuarios/app.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'usuarios/app.css' %}?v=12">
+  <script src="{% static 'usuarios/password-toggle.js' %}?v=4" defer></script>
 </head>
 <body class="app-page">
   <aside class="app-sidebar">
@@ -20,12 +21,13 @@
     <div class="sidebar-label">NAVEGACIÓN</div>
     <nav class="sidebar-nav" aria-label="Navegación principal">
       <a class="side-link {% if request.resolver_match.url_name == 'inicio' %}active{% endif %}" href="{% url 'inicio' %}"><span class="side-icon">▦</span>Inicio</a>
-      <a class="side-link {% if request.resolver_match.url_name == 'ingresos' or request.resolver_match.url_name == 'crear_ingreso' or request.resolver_match.url_name == 'editar_ingreso' %}active{% endif %}" href="{% url 'ingresos' %}"><span class="side-icon">↗</span>Ingresos</a>
-      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">↘</span>Gastos</span>
-      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">◇</span>Categorías</span>
-      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">⇄</span>Movimientos</span>
-      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">⌁</span>Resumen financiero</span>
-      <span class="side-link disabled" aria-disabled="true"><span class="side-icon">▤</span>Reportes</span>
+      <a class="side-link {% if request.resolver_match.url_name == 'ingresos' or request.resolver_match.url_name == 'crear_ingreso' or request.resolver_match.url_name == 'consultar_ingreso' or request.resolver_match.url_name == 'editar_ingreso' %}active{% endif %}" href="{% url 'ingresos' %}"><span class="side-icon">↗</span>Ingresos</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'gastos' or request.resolver_match.url_name == 'crear_gasto' or request.resolver_match.url_name == 'consultar_gasto' or request.resolver_match.url_name == 'editar_gasto' or request.resolver_match.url_name == 'eliminar_gasto' %}active{% endif %}" href="{% url 'gastos' %}"><span class="side-icon">↘</span>Gastos</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'categorias' or request.resolver_match.url_name == 'crear_categoria' or request.resolver_match.url_name == 'consultar_categoria' or request.resolver_match.url_name == 'editar_categoria' or request.resolver_match.url_name == 'eliminar_categoria' %}active{% endif %}" href="{% url 'categorias' %}"><span class="side-icon">◇</span>Categorías</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'movimientos' %}active{% endif %}" href="{% url 'movimientos' %}"><span class="side-icon">⇄</span>Movimientos</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'resumen_financiero' %}active{% endif %}" href="{% url 'resumen_financiero' %}"><span class="side-icon">⌁</span>Resumen financiero</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'reportes' %}active{% endif %}" href="{% url 'reportes' %}"><span class="side-icon">▤</span>Reportes</a>
+      <a class="side-link {% if request.resolver_match.url_name == 'perfil' %}active{% endif %}" href="{% url 'perfil' %}"><span class="side-icon">◉</span>Mi perfil</a>
     </nav>
 
     <div class="sidebar-bottom">

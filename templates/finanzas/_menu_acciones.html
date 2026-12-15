@@ -1,0 +1,10 @@
+<div class="record-actions">
+  <details class="actions-dropdown" data-actions-dropdown>
+    <summary class="actions-trigger" aria-label="Acciones para {{ nombre }}" title="Acciones"><span aria-hidden="true">⋮</span></summary>
+    <nav class="actions-menu" aria-label="Acciones del registro">
+      <a href="{% url url_consultar pk %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Consultar</a>
+      <a href="{% url url_modificar pk %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg>Modificar</a>
+      <a class="danger-link" href="{% url url_eliminar pk %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Eliminar</a>
+    </nav>
+  </details>
+</div>

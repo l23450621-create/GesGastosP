@@ -1,0 +1,26 @@
+{% extends 'finanzas/base_app.html' %}
+{% load finanzas %}
+{% block title %}Consultar ingreso{% endblock %}
+{% block page_heading %}Consultar ingreso{% endblock %}
+{% block app_content %}
+  <section class="page-intro">
+    <div><h2>Detalle del ingreso</h2><p class="intro-copy">Consulta la información completa de este movimiento.</p></div>
+    <a class="btn btn-outline-secondary" href="{% url 'ingresos' %}">← Volver a ingresos</a>
+  </section>
+
+  <section class="panel p-4" aria-label="Información del ingreso">
+    <dl class="row mb-0">
+      <dt class="col-sm-3 py-3">Descripción</dt>
+      <dd class="col-sm-9 py-3 mb-0">{{ ingreso.descripcion }}</dd>
+      <dt class="col-sm-3 py-3 border-top">Categoría</dt>
+      <dd class="col-sm-9 py-3 mb-0 border-top"><span class="category-badge">{{ ingreso.categoria.nombre }}</span></dd>
+      <dt class="col-sm-3 py-3 border-top">Fecha</dt>
+      <dd class="col-sm-9 py-3 mb-0 border-top">{{ ingreso.fecha|date:"d/m/Y" }}</dd>
+      <dt class="col-sm-3 py-3 border-top">Monto</dt>
+      <dd class="col-sm-9 py-3 mb-0 border-top"><strong class="positive-text">+{{ ingreso.cantidad|mxn }}</strong></dd>
+    </dl>
+    <div class="row-actions mt-3">
+      <a href="{% url 'editar_ingreso' ingreso.pk %}" class="btn btn-outline-primary">Editar ingreso</a>
+    </div>
+  </section>
+{% endblock %}

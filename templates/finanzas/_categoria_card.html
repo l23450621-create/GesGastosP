@@ -1,0 +1,10 @@
+{% load finanzas %}
+<article class="category-card category-{{ categoria.color }}">
+  <div class="category-card-top">
+    <span class="category-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M20 13 13 20 4 11V4h7l9 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg></span>
+    {% include 'finanzas/_menu_acciones.html' with pk=categoria.pk nombre=categoria.nombre url_consultar='consultar_categoria' url_modificar='editar_categoria' url_eliminar='eliminar_categoria' %}
+  </div>
+  <h3>{{ categoria.nombre }}</h3>
+  <div class="category-card-meta"><span>{{ categoria.movimientos_count }} movimiento{{ categoria.movimientos_count|pluralize:"s" }}</span><strong>{{ categoria.total|mxn }}</strong></div>
+  <div class="category-progress" role="progressbar" aria-label="Total relativo de {{ categoria.nombre }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ categoria.progreso }}"><span style="width: {{ categoria.progreso }}%"></span></div>
+</article>

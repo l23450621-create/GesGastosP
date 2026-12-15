@@ -1,0 +1,4 @@
+{% extends 'finanzas/base_app.html' %}
+{% block title %}Eliminar categoría{% endblock %}
+{% block page_heading %}Eliminar categoría{% endblock %}
+{% block app_content %}<section class="form-page-heading"><a class="back-link" href="{% url 'categorias' %}">← Volver a categorías</a><h2>Eliminar categoría</h2></section><section class="panel delete-panel">{% if usada %}<div class="alert alert-warning">No se puede eliminar <strong>{{ categoria.nombre }}</strong> porque ya está asociada a movimientos. Para conservar el historial, cambia el nombre o deja la categoría en tu lista.</div><a href="{% url 'categorias' %}" class="btn btn-primary">Entendido</a>{% else %}<p>¿Seguro que quieres eliminar la categoría <strong>“{{ categoria.nombre }}”</strong>?</p><form method="post">{% csrf_token %}<a href="{% url 'categorias' %}" class="btn btn-light">Cancelar</a> <button class="btn btn-danger" type="submit">Sí, eliminar</button></form>{% endif %}</section>{% endblock %}
